@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Навигация по проектам</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid #667eea;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            color: #333;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            align-self: flex-start;
+            border: 2px solid transparent;
+        }
+
+        .card button:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        .card button:active {
+            transform: scale(0.95);
+        }
+
+        /* Цветовые акценты для разных типов */
+        .card.test {
+            border-top-color: #28a745;
+        }
+        .card.test button {
+            background: #28a745;
+        }
+        .card.test button:hover {
+            background: #218838;
+        }
+
+        .card.spravochnik {
+            border-top-color: #ffc107;
+        }
+        .card.spravochnik button {
+            background: #ffc107;
+            color: #333;
+        }
+        .card.spravochnik button:hover {
+            background: #e0a800;
+        }
+
+        .card.opros {
+            border-top-color: #dc3545;
+        }
+        .card.opros button {
+            background: #dc3545;
+        }
+        .card.opros button:hover {
+            background: #c82333;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Коллекция учебных материалов</h1>
+        <div class="subtitle">Выберите раздел для перехода</div>
+
+        <div class="grid">
+            <!-- Тест общий -->
+            <div class="card test">
+                <h2>📝 Тест по социологии и политологии</h2>
+                <p>10 вопросов по основам социологии и политологии с выбором ответа. Проверьте свои знания!</p>
+                <button onclick="window.location.href='test.html'">Перейти к тесту</button>
+            </div>
+
+            <!-- Тест по обществу потребления -->
+            <div class="card test">
+                <h2>🛍️ Тест: Общество потребления</h2>
+                <p>5 вопросов по социологическим теориям потребления. Кто ввёл термин? Что такое показное потребление?</p>
+                <button onclick="window.location.href='mytest.html'">Перейти к тесту</button>
+            </div>
+
+            <!-- Справочник общий -->
+            <div class="card spravochnik">
+                <h2>📖 Справочник терминов</h2>
+                <p>Интерактивный справочник основных понятий социологии и политологии (более 40 терминов с поиском).</p>
+                <button onclick="window.location.href='spravochnik.html'">Перейти к справочнику</button>
+            </div>
+
+            <!-- Справочник по обществу потребления -->
+            <div class="card spravochnik">
+                <h2>🔍 Справочник: Общество потребления</h2>
+                <p>Ключевые понятия темы: консьюмеризм, коммодификация, товарный фетишизм и другие.</p>
+                <button onclick="window.location.href='myspravochnik.html'">Перейти к справочнику</button>
+            </div>
+
+            <!-- Опрос общий -->
+            <div class="card opros">
+                <h2>📊 Опрос по социологии и политологии</h2>
+                <p>10 вопросов об отношении к наукам, их роли и влиянии. Результаты в виде столбчатой диаграммы.</p>
+                <button onclick="window.location.href='opros.html'">Перейти к опросу</button>
+            </div>
+
+            <!-- Опрос по обществу потребления -->
+            <div class="card opros">
+                <h2>📈 Опрос: Общество потребления</h2>
+                <p>5 вопросов о потребительских привычках и отношении к концепции «общества потребления».</p>
+                <button onclick="window.location.href='myopros.html'">Перейти к опросу</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
