@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивный справочник: Общество потребления</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e9ecef;
+            color: #343a40;
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin: 20px 0;
+            font-size: 2.5em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .term {
+            background-color: #f8f9fa;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+        .term:hover {
+            transform: scale(1.02);
+        }
+        .term h2 {
+            margin: 0;
+            font-size: 1.8em;
+            color: #007bff;
+        }
+        .term p {
+            margin: 5px 0;
+            line-height: 1.6;
+        }
+        .search-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .search-input {
+            padding: 10px;
+            width: 80%;
+            max-width: 400px;
+            border: 1px solid #007bff;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1> Общество потребления: ключевые термины</h1>
+    <div class="container">
+        <!-- Поле поиска -->
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Поиск термина..." onkeyup="filterTerms()">
+        </div>
+
+        <!-- Термин 1: Общество потребления -->
+        <div class="term" id="term-consumer-society">
+            <h2>Общество потребления</h2>
+            <p>Социально-экономическая организация, при которой массовое потребление товаров и услуг становится главным двигателем экономики и центральным элементом культуры. В таком обществе потребление выходит за рамки удовлетворения базовых нужд и превращается в способ самоидентификации и социального статуса (Ж. Бодрийяр, 1970).</p>
+        </div>
+
+        <!-- Термин 2: Консьюмеризм -->
+        <div class="term" id="term-consumerism">
+            <h2>Консьюмеризм</h2>
+            <p>1) Идеология, стимулирующая постоянное приобретение товаров и услуг, часто сверх необходимости. 2) Общественное движение за защиту прав потребителей. В социологии под консьюмеризмом понимают культурную установку, при которой смысл жизни связывается с обладанием вещами.</p>
+        </div>
+
+        <!-- Термин 3: Коммодификация -->
+        <div class="term" id="term-commodification">
+            <h2>Коммодификация</h2>
+            <p>Процесс превращения товаров, услуг, идей и даже человеческих отношений в объекты купли-продажи на рынке. В обществе потребления коммодификации подвергаются такие сферы, как образование, здравоохранение, культура и досуг, что меняет их социальную ценность.</p>
+        </div>
+
+        <!-- Термин 4: Культура потребления -->
+        <div class="term" id="term-consumer-culture">
+            <h2>Культура потребления</h2>
+            <p>Совокупность символов, ценностей, норм и практик, связанных с приобретением и использованием товаров. В такой культуре идентичность человека всё чаще определяется не его профессией или происхождением, а стилем жизни и потребительским выбором (бренды, мода, досуг).</p>
+        </div>
+
+        <!-- Термин 5: Товарный фетишизм -->
+        <div class="term" id="term-commodity-fetishism">
+            <h2>Товарный фетишизм</h2>
+            <p>Понятие К. Маркса, обозначающее, что в капиталистическом обществе товары наделяются мистическими свойствами, а отношения между людьми принимают форму отношений между вещами. В обществе потребления товарный фетишизм проявляется в поклонении брендам и приписывании вещам способности приносить счастье.</p>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Интерактивный справочник по социологии (тема: общество потребления)</p>
+        </footer>
+    </div>
+
+    <script>
+        function filterTerms() {
+            const input = document.querySelector('.search-input');
+            const filter = input.value.toLowerCase();
+            const terms = document.querySelectorAll('.term');
+
+            terms.forEach(term => {
+                const title = term.querySelector('h2').textContent.toLowerCase();
+                if (title.includes(filter)) {
+                    term.style.display = '';
+                } else {
+                    term.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

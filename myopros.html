@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Опрос: Общество потребления</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .survey-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .question {
+            margin-bottom: 25px;
+        }
+        .question h2 {
+            font-size: 1.4em;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .options label {
+            display: block;
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        .options input {
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .result h2 {
+            color: #007bff;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        svg {
+            margin-top: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .bar {
+            transition: height 0.5s ease, y 0.5s ease;
+        }
+        .bar:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <h1>Опрос: Общество потребления</h1>
+
+    <div class="survey-container">
+        <form id="surveyForm">
+            <!-- Вопрос 1 -->
+            <div class="question">
+                <h2>1. Как часто вы совершаете импульсивные покупки?</h2>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="3" required> Часто</label>
+                    <label><input type="radio" name="q1" value="2"> Иногда</label>
+                    <label><input type="radio" name="q1" value="1"> Никогда</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 2 -->
+            <div class="question">
+                <h2>2. Считаете ли вы, что реклама влияет на ваши потребительские привычки?</h2>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="3" required> Да, сильно</label>
+                    <label><input type="radio" name="q2" value="2"> Незначительно</label>
+                    <label><input type="radio" name="q2" value="1"> Нет, не влияет</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 3 -->
+            <div class="question">
+                <h2>3. Что для вас важнее при выборе товара?</h2>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="3" required> Бренд</label>
+                    <label><input type="radio" name="q3" value="2"> Качество</label>
+                    <label><input type="radio" name="q3" value="1"> Цена</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 4 -->
+            <div class="question">
+                <h2>4. Как вы относитесь к концепции «общество потребления»?</h2>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="3" required> Положительно</label>
+                    <label><input type="radio" name="q4" value="2"> Нейтрально</label>
+                    <label><input type="radio" name="q4" value="1"> Отрицательно</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 5 -->
+            <div class="question">
+                <h2>5. Готовы ли вы платить больше за экологически чистые товары?</h2>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="3" required> Да</label>
+                    <label><input type="radio" name="q5" value="2"> Зависит от обстоятельств</label>
+                    <label><input type="radio" name="q5" value="1"> Нет</label>
+                </div>
+            </div>
+
+            <button type="button" onclick="showResults()">Показать результаты</button>
+        </form>
+    </div>
+
+    <!-- Результаты опроса (изначально скрыты) -->
+    <div class="result" id="results" style="display: none;">
+        <h2>Результаты опроса</h2>
+        <svg id="chart" width="600" height="400" viewBox="0 0 600 400">
+            <!-- Оси -->
+            <line x1="50" y1="350" x2="550" y2="350" stroke="black" stroke-width="2" />
+            <line x1="50" y1="350" x2="50" y2="50" stroke="black" stroke-width="2" />
+
+            <!-- Подписи осей -->
+            <text x="300" y="390" text-anchor="middle">Вопросы</text>
+            <text x="20" y="200" text-anchor="middle" transform="rotate(-90, 20, 200)">Количество</text>
+
+            <!-- Столбцы для 5 вопросов -->
+            <rect id="bar1" x="80" y="350" width="40" height="0" fill="#007bff" class="bar" />
+            <rect id="bar2" x="160" y="350" width="40" height="0" fill="#28a745" class="bar" />
+            <rect id="bar3" x="240" y="350" width="40" height="0" fill="#dc3545" class="bar" />
+            <rect id="bar4" x="320" y="350" width="40" height="0" fill="#ffc107" class="bar" />
+            <rect id="bar5" x="400" y="350" width="40" height="0" fill="#17a2b8" class="bar" />
+
+            <!-- Подписи под столбцами (номера вопросов) -->
+            <text x="100" y="370" text-anchor="middle">1</text>
+            <text x="180" y="370" text-anchor="middle">2</text>
+            <text x="260" y="370" text-anchor="middle">3</text>
+            <text x="340" y="370" text-anchor="middle">4</text>
+            <text x="420" y="370" text-anchor="middle">5</text>
+        </svg>
+    </div>
+
+    <script>
+        function showResults() {
+            const form = document.getElementById('surveyForm');
+
+            const q1 = parseInt(document.querySelector('input[name="q1"]:checked').value);
+            const q2 = parseInt(document.querySelector('input[name="q2"]:checked').value);
+            const q3 = parseInt(document.querySelector('input[name="q3"]:checked').value);
+            const q4 = parseInt(document.querySelector('input[name="q4"]:checked').value);
+            const q5 = parseInt(document.querySelector('input[name="q5"]:checked').value);
+
+            const values = [q1, q2, q3, q4, q5];
+
+            const bars = document.querySelectorAll('.bar');
+            for (let i = 0; i < bars.length; i++) {
+                const height = values[i] * 30;
+                bars[i].setAttribute('height', height);
+                bars[i].setAttribute('y', 350 - height);
+            }
+
+            document.getElementById('results').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
